@@ -1,0 +1,125 @@
+/* Design tokens. A dark pro-tool palette: quiet neutrals, and saturated accents that each do one job.
+   The type scale and sizes are larger than a pro tool's density, because a film is watched from
+   further away than a canvas is edited. */
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist-Variable.woff2') format('woff2-variations'), url('/fonts/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-Variable.woff2') format('woff2-variations'), url('/fonts/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Neutrals */
+  --ui-canvas: #1e1e1e;
+  --ui-panel: #262626;
+  --ui-header: #2d2d2d;
+  --ui-border: #3e3e3e;
+  --ui-text: #e1e1e1;
+  --ui-text-muted: #909090;
+  --ui-text-muted-header: #969696;
+
+  /* Accents (Adobe-derived). One hue, one job:
+     accent = the playhead, progress, focus and the primary action ("CTI" blue in Adobe's video tools)
+     scope = links and accent text (5.1:1 on panel)
+     warning = boosted volume, anything that is "yours to check"
+     success = done, applied
+     danger = errors and destructive actions; never body text */
+  --ui-accent: #1473e6;
+  --ui-accent-hover: #2680eb;
+  --ui-scope: #5298ed;
+  --ui-warning: #f5a623;
+  --ui-success: #2d9d78;
+  --ui-danger: #d7373f;
+  --ui-on-accent: #ffffff;
+
+  /* Derived (mixed from the hues above, never new hues) */
+  --ui-hover: color-mix(in srgb, #e1e1e1 6%, var(--ui-panel));
+  --ui-pressed: color-mix(in srgb, #e1e1e1 10%, var(--ui-panel));
+  --ui-accent-subtle: color-mix(in srgb, #1473e6 18%, var(--ui-panel));
+  --ui-warning-subtle: color-mix(in srgb, #f5a623 16%, var(--ui-panel));
+  --ui-danger-subtle: color-mix(in srgb, #d7373f 16%, var(--ui-panel));
+  --ui-text-disabled: color-mix(in srgb, #909090 60%, var(--ui-panel));
+  --ui-danger-text: #ff8a8f;
+
+  /* Over the film: the picture is the hero, so chrome sits on soft fades and frosted glass, not boxes. */
+  --film: #000000;
+  --on-film: #e1e1e1;
+  --on-film-muted: #b4b4b4;
+  --film-hover: rgb(255 255 255 / 0.1);
+  --film-pressed: rgb(255 255 255 / 0.16);
+  /* Opaque enough that text keeps its contrast over a white frame; the blur still shows it floats. */
+  --glass: color-mix(in srgb, var(--ui-panel) 94%, transparent);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-blur: blur(18px) saturate(1.3);
+
+  /* Type: Geist everywhere, Geist Mono for file names and codec details. Sentence case, no uppercase. */
+  --ui-font: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 28px;
+
+  /* Shape: radii grow with the surface. */
+  --r-control: 8px;
+  --r-panel: 12px;
+  --r-card: 10px;
+  --r-dialog: 16px;
+  --control: 36px;
+  --film-control: 40px;
+
+  --shadow-pop: 0 12px 32px rgb(0 0 0 / 0.5);
+  --focus: 0 0 0 2px var(--ui-accent);
+
+  /* Motion: feedback is fast, layout settles, nothing bounces. */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 260ms;
+
+  --z-chrome: 10;
+  --z-pop: 20;
+  --z-toast: 30;
+  --z-dialog: 40;
+
+  color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ui-text-muted: #b0b0b0;
+    --ui-text-muted-header: #b0b0b0;
+    --ui-border: #5a5a5a;
+    --on-film-muted: #d0d0d0;
+    --glass: color-mix(in srgb, var(--ui-panel) 96%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
